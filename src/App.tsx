@@ -26,7 +26,7 @@ type Screen =
 
 const SLIDES = [
   "https://i.imgur.com/4BVvkIP.png",
-  "https://i.imgur.com/AYJuLXq.png",
+  "https://i.imgur.com/9kFuIUC.png",
   "https://i.imgur.com/rvyxTFp.png",
   "https://i.imgur.com/qwTca2E.png",
 ];
