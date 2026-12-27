@@ -32,7 +32,7 @@ const SLIDES = [
 ];
 
 const ZOOM_IMAGES = [
-  "https://i.imgur.com/xzu7lGo.png",
+  "https://i.imgur.com/u8APxDO.png",
   "https://i.imgur.com/8W9kK96.png",
   "https://i.imgur.com/Vbp0XL6.png",
   "https://i.imgur.com/w5JHdec.png",
