@@ -25,7 +25,7 @@ type Screen =
   | "em-breve";
 
 const SLIDES = [
-  "https://i.imgur.com/4BVvkIP.png",
+  "https://i.imgur.com/cRcXYkm.png",
   "https://i.imgur.com/9kFuIUC.png",
   "https://i.imgur.com/rvyxTFp.png",
   "https://i.imgur.com/qwTca2E.png",
