@@ -15,6 +15,8 @@ import {
 
 type Screen =
   | "splash"
+  | "login"
+  | "login2"
   | "home"
   | "carteira"
   | "viewer"
@@ -23,6 +25,11 @@ type Screen =
   | "agenda"
   | "caixa-postal"
   | "em-breve";
+
+// Cole aqui o link direto (i.imgur.com/....png) da imagem da tela nova
+const LOGIN_IMG = "";
+// Cole aqui o link direto da imagem da segunda tela nova
+const LOGIN2_IMG = "";
 
 const SLIDES = [
   "https://i.imgur.com/cRcXYkm.png",
@@ -54,8 +61,7 @@ function InnerHeader({ onBack }: { onBack: () => void }) {
     fontWeight: 700,
     letterSpacing: "-0.04em",
     fontSize: 22,
-    WebkitTextStroke: "0.4px white",
-  };
+      };
   return (
     <div
       style={{
@@ -67,7 +73,7 @@ function InnerHeader({ onBack }: { onBack: () => void }) {
       }}
     >
       <button aria-label="Voltar" onClick={onBack} style={{ ...invisibleBtn }}>
-        <ArrowLeft size={22} color="#1351B4" />
+        <ArrowLeft size={22} color="#6d28d9" />
       </button>
       <div
         style={{
@@ -78,12 +84,7 @@ function InnerHeader({ onBack }: { onBack: () => void }) {
           filter: "drop-shadow(0 0 1px white)",
         }}
       >
-        <span style={{ ...letter, color: "#1351B4" }}>g</span>
-        <span style={{ ...letter, color: "#FFCD07" }}>o</span>
-        <span style={{ ...letter, color: "#168821" }}>v</span>
-        <span style={{ ...letter, color: "#1351B4" }}>.</span>
-        <span style={{ ...letter, color: "#1351B4" }}>b</span>
-        <span style={{ ...letter, color: "#FFCD07" }}>r</span>
+        <span style={{ ...letter, color: "#6d28d9" }}>Minhas Fotos</span>
       </div>
     </div>
   );
@@ -287,7 +288,11 @@ export default function App() {
   const renderScreen = (screen: Screen) => {
     switch (screen) {
       case "splash":
-        return <SplashScreen onEnter={() => navigate("home")} />;
+        return <SplashScreen onEnter={() => navigate("login")} />;
+      case "login":
+        return <LoginScreen img={LOGIN_IMG} onEnter={() => navigate("login2")} />;
+      case "login2":
+        return <LoginScreen img={LOGIN2_IMG} onEnter={() => navigate("home")} />;
       case "home":
         return <HomeScreen navigate={navigate} goEmBreve={goEmBreve} />;
       case "carteira":
@@ -327,7 +332,7 @@ export default function App() {
     overflowY: "auto",
   };
 
-  const navItemColor = (s: Screen) => (currentScreen === s ? "#1351B4" : "#9ca3af");
+  const navItemColor = (s: Screen) => (currentScreen === s ? "#6d28d9" : "#9ca3af");
 
   return (
     <div
@@ -351,7 +356,7 @@ export default function App() {
         .scr-out-fwd { animation: scrOutFwd 280ms cubic-bezier(0.4, 0, 0.2, 1) both; }
         .scr-in-back { animation: scrInBack 280ms cubic-bezier(0.4, 0, 0.2, 1) both; }
         .scr-out-back { animation: scrOutBack 280ms cubic-bezier(0.4, 0, 0.2, 1) both; }
-        .gov-input:focus { outline: none; border-color: #1351B4; }
+        .app-input:focus { outline: none; border-color: #6d28d9; }
       `}</style>
 
       <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
@@ -393,12 +398,12 @@ export default function App() {
                   background: "transparent",
                   border: "none",
                   padding: 16,
-                  color: "#1351B4",
+                  color: "#6d28d9",
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
               >
-                Baixar documento
+                Baixar foto
               </button>
               <button
                 onClick={compartilhar}
@@ -408,7 +413,7 @@ export default function App() {
                   border: "none",
                   borderTop: "1px solid #eee",
                   padding: 16,
-                  color: "#1351B4",
+                  color: "#6d28d9",
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
@@ -469,7 +474,7 @@ export default function App() {
                   margin: "0 auto 16px",
                 }}
               >
-                <Wallet size={24} color="#1351B4" />
+                <Wallet size={24} color="#6d28d9" />
               </div>
               <p
                 style={{
@@ -480,16 +485,16 @@ export default function App() {
                   marginBottom: 8,
                 }}
               >
-                Adicionar documento
+                Adicionar foto
               </p>
               <p style={{ color: "#6b7280", textAlign: "center", marginBottom: 24 }}>
-                Nenhum documento disponível para adicionar.
+                Nenhuma foto disponível para adicionar.
               </p>
               <button
                 onClick={() => setShowAddDoc(false)}
                 style={{
                   width: "100%",
-                  background: "#1351B4",
+                  background: "#6d28d9",
                   color: "white",
                   fontWeight: 700,
                   padding: 12,
@@ -505,7 +510,7 @@ export default function App() {
         )}
       </div>
 
-      {currentScreen !== "splash" && !zoomOpen && (
+      {currentScreen !== "splash" && currentScreen !== "login" && currentScreen !== "login2" && !zoomOpen && (
         <div
           style={{
             height: 72,
@@ -527,18 +532,18 @@ export default function App() {
             onClick={() => navigate("home", true)}
           />
           <NavItem
-            label="Dados"
+            label="Perfil"
             color="#9ca3af"
             active={false}
             icon={<Tag size={22} color="#9ca3af" />}
-            onClick={() => goEmBreve("Dados")}
+            onClick={() => goEmBreve("Perfil")}
           />
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
             <div
               style={{
                 width: 48,
                 height: 48,
-                background: "#168821",
+                background: "#10b981",
                 borderRadius: "50%",
                 display: "flex",
                 alignItems: "center",
@@ -547,10 +552,10 @@ export default function App() {
             >
               <LayoutGrid size={24} color="white" />
             </div>
-            <span style={{ fontSize: 10, fontWeight: 700, color: "#9ca3af" }}>QR Code</span>
+            <span style={{ fontSize: 10, fontWeight: 700, color: "#9ca3af" }}>Novo</span>
           </div>
           <NavItem
-            label="Carteira"
+            label="Fotos"
             color={navItemColor("carteira")}
             active={currentScreen === "carteira"}
             icon={<Wallet size={22} color={navItemColor("carteira")} />}
@@ -583,7 +588,7 @@ export default function App() {
         >
           <img
             src={ZOOM_IMAGES[currentSlide]}
-            alt="Documento ampliado"
+            alt="Foto ampliada"
             style={{
               width: "100%",
               height: "100vh",
@@ -655,7 +660,7 @@ function NavItem({
       <span style={{ fontSize: 10, fontWeight: 700, color }}>{label}</span>
       {active && (
         <span
-          style={{ width: 4, height: 4, borderRadius: "50%", background: "#1351B4" }}
+          style={{ width: 4, height: 4, borderRadius: "50%", background: "#6d28d9" }}
         />
       )}
     </button>
@@ -671,7 +676,7 @@ function SplashScreen({ onEnter }: { onEnter: () => void }) {
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
       <img
         src="https://i.imgur.com/B58dPwJ.jpeg"
-        alt="Tela inicial gov.br"
+        alt="Tela inicial"
         style={{
           position: "absolute",
           inset: 0,
@@ -696,14 +701,11 @@ function SplashScreen({ onEnter }: { onEnter: () => void }) {
           Entrar
         </button>
         <p style={{ color: "white", textAlign: "center", fontSize: 13 }}>
-          Clique para criar ou acessar sua conta gov.br
+          Toque para entrar
         </p>
-        <p style={{ color: "white", textAlign: "center" }}>🛡️ Gerar código de acesso</p>
-        <p style={{ color: "white", textAlign: "center" }}>▦ Ler QR code</p>
-        <p style={{ color: "white", textAlign: "right", fontSize: 12 }}>3.8.3</p>
       </div>
       <button
-        aria-label="Entrar ou criar conta gov.br"
+        aria-label="Entrar"
         onClick={onEnter}
         style={{
           position: "absolute",
@@ -711,6 +713,43 @@ function SplashScreen({ onEnter }: { onEnter: () => void }) {
           top: "74%",
           width: "74%",
           height: "3%",
+          background: "transparent",
+          border: "none",
+          padding: 0,
+          cursor: "pointer",
+          zIndex: 20,
+        }}
+      />
+    </div>
+  );
+}
+
+function LoginScreen({ img, onEnter }: { img: string; onEnter: () => void }) {
+  return (
+    <div style={{ position: "relative", width: "100%", height: "100%", background: "white" }}>
+      {img ? (
+        <img
+          src={img}
+          alt="Nova tela"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+          }}
+        />
+      ) : (
+        <p style={{ padding: 24, textAlign: "center", color: "#6b7280" }}>
+          Tela nova: coloque o link da imagem em LOGIN_IMG / LOGIN2_IMG
+        </p>
+      )}
+      <button
+        aria-label="Continuar"
+        onClick={onEnter}
+        style={{
+          position: "absolute",
+          inset: 0,
           background: "transparent",
           border: "none",
           padding: 0,
@@ -734,9 +773,9 @@ function HomeScreen({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 0, padding: 0 }}>
       <div style={{ position: "relative" }}>
-        <img src="https://i.imgur.com/XuV5xRf.png" alt="Serviços gov.br" style={imgStyle} />
+        <img src="https://i.imgur.com/XuV5xRf.png" alt="Início" style={imgStyle} />
         <button
-          aria-label="Abrir carteira de documentos"
+          aria-label="Abrir fotos"
           onClick={() => navigate("carteira")}
           style={{
             position: "absolute",
@@ -753,7 +792,7 @@ function HomeScreen({
         />
       </div>
       <div style={{ position: "relative" }}>
-        <img src="https://i.imgur.com/MU449ST.jpeg" alt="Mais serviços gov.br" style={imgStyle} />
+        <img src="https://i.imgur.com/MU449ST.jpeg" alt="Mais" style={imgStyle} />
       </div>
     </div>
   );
@@ -770,7 +809,7 @@ function CarteiraScreen({
     <div style={{ height: "calc(100vh - 72px)", position: "relative", overflow: "hidden" }}>
       <img
         src="https://i.imgur.com/OMXtyJk.jpeg"
-        alt="Carteira de documentos"
+        alt="Fotos"
         style={{
           width: "100%",
           height: "100%",
@@ -780,7 +819,7 @@ function CarteiraScreen({
         }}
       />
       <button
-        aria-label="Abrir documento"
+        aria-label="Abrir foto"
         onClick={onOpenViewer}
         style={{
           ...invisibleBtn,
@@ -792,7 +831,7 @@ function CarteiraScreen({
         }}
       />
       <button
-        aria-label="Adicionar documento"
+        aria-label="Adicionar foto"
         onClick={onAddDoc}
         style={{
           ...invisibleBtn,
@@ -865,7 +904,7 @@ function ViewerScreen({
     >
       <img
         src={SLIDES[currentSlide]}
-        alt={`Documento ${currentSlide + 1}`}
+        alt={`Foto ${currentSlide + 1}`}
         style={{ width: "100%", flex: 1, objectFit: "fill", display: "block" }}
       />
       <button
@@ -961,7 +1000,7 @@ function GerarCodigoScreen({ onBack }: { onBack: () => void }) {
         </label>
         <input
           id="identificador"
-          className="gov-input"
+          className="app-input"
           value={valor}
           onChange={(e) => setValor(e.target.value)}
           style={{
@@ -974,7 +1013,7 @@ function GerarCodigoScreen({ onBack }: { onBack: () => void }) {
         />
         <button
           style={{
-            background: "#1351B4",
+            background: "#6d28d9",
             color: "white",
             fontWeight: 700,
             padding: 12,
@@ -997,7 +1036,7 @@ function ProcuracaoScreen({ onBack }: { onBack: () => void }) {
     <div>
       <InnerHeader onBack={onBack} />
       <p style={{ color: "#9ca3af", textAlign: "center", paddingTop: 80 }}>
-        Nenhuma procuração encontrada.
+        Nada por aqui ainda.
       </p>
     </div>
   );
@@ -1005,15 +1044,15 @@ function ProcuracaoScreen({ onBack }: { onBack: () => void }) {
 
 function AgendaScreen({ onBack }: { onBack: () => void }) {
   const itens = [
-    { titulo: "Renovação CNH", data: "15 Jun 09:00", local: "Detran Sede" },
-    { titulo: "Consulta Médica", data: "18 Jun 14:30", local: "Posto Central" },
+    { titulo: "Compromisso 1", data: "15 Jun 09:00", local: "Local 1" },
+    { titulo: "Compromisso 2", data: "18 Jun 14:30", local: "Local 2" },
   ];
   return (
     <div>
       <InnerHeader onBack={onBack} />
       <div style={{ padding: 16 }}>
-        <h1 style={{ color: "#1351B4", fontSize: 20, fontWeight: 700, marginBottom: 24 }}>
-          Agenda gov.br
+        <h1 style={{ color: "#6d28d9", fontSize: 20, fontWeight: 700, marginBottom: 24 }}>
+          Agenda
         </h1>
         {itens.map((i) => (
           <div
@@ -1027,8 +1066,8 @@ function AgendaScreen({ onBack }: { onBack: () => void }) {
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <Calendar size={18} color="#1351B4" />
-              <span style={{ fontWeight: 700, color: "#1351B4" }}>{i.titulo}</span>
+              <Calendar size={18} color="#6d28d9" />
+              <span style={{ fontWeight: 700, color: "#6d28d9" }}>{i.titulo}</span>
             </div>
             <p style={{ fontSize: 13, color: "#6b7280" }}>{i.data}</p>
             <p style={{ fontSize: 12, color: "#9ca3af", marginTop: 4 }}>{i.local}</p>
@@ -1041,21 +1080,21 @@ function AgendaScreen({ onBack }: { onBack: () => void }) {
 
 function CaixaPostalScreen({ onBack }: { onBack: () => void }) {
   const itens = [
-    { de: "Receita Federal", data: "Hoje", assunto: "Sua declaração foi processada" },
-    { de: "Justiça Eleitoral", data: "Ontem", assunto: "Título de eleitor digital" },
-    { de: "Ministério da Saúde", data: "2 dias atrás", assunto: "Campanha de Vacinação" },
+    { de: "Mensagem 1", data: "Hoje", assunto: "Texto de exemplo" },
+    { de: "Mensagem 2", data: "Ontem", assunto: "Texto de exemplo" },
+    { de: "Mensagem 3", data: "2 dias atrás", assunto: "Texto de exemplo" },
   ];
   return (
     <div>
       <InnerHeader onBack={onBack} />
       <div style={{ padding: 16 }}>
-        <h1 style={{ color: "#1351B4", fontSize: 20, fontWeight: 700, marginBottom: 24 }}>
-          Caixa Postal
+        <h1 style={{ color: "#6d28d9", fontSize: 20, fontWeight: 700, marginBottom: 24 }}>
+          Mensagens
         </h1>
         {itens.map((i) => (
           <div key={i.de} style={{ borderBottom: "1px solid #f3f4f6", padding: "16px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ fontWeight: 700, color: "#1351B4" }}>{i.de}</span>
+              <span style={{ fontWeight: 700, color: "#6d28d9" }}>{i.de}</span>
               <span style={{ fontSize: 12, color: "#9ca3af" }}>{i.data}</span>
             </div>
             <p style={{ fontSize: 13, color: "#6b7280" }}>{i.assunto}</p>
@@ -1071,7 +1110,7 @@ function EmBreveScreen({ title, onBack }: { title: string; onBack: () => void })
     <div>
       <InnerHeader onBack={onBack} />
       <div style={{ paddingTop: 80, textAlign: "center" }}>
-        <h1 style={{ color: "#1351B4", fontSize: 20, fontWeight: 700 }}>{title}</h1>
+        <h1 style={{ color: "#6d28d9", fontSize: 20, fontWeight: 700 }}>{title}</h1>
         <p style={{ color: "#9ca3af" }}>Em breve disponível.</p>
       </div>
     </div>
