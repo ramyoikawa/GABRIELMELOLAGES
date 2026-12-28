@@ -73,7 +73,7 @@ function InnerHeader({ onBack }: { onBack: () => void }) {
       }}
     >
       <button aria-label="Voltar" onClick={onBack} style={{ ...invisibleBtn }}>
-        <ArrowLeft size={22} color="#6d28d9" />
+        <ArrowLeft size={22} color="#1351B4" />
       </button>
       <div
         style={{
@@ -84,7 +84,7 @@ function InnerHeader({ onBack }: { onBack: () => void }) {
           filter: "drop-shadow(0 0 1px white)",
         }}
       >
-        <span style={{ ...letter, color: "#6d28d9" }}>Minhas Fotos</span>
+        <span style={{ ...letter, color: "#1351B4" }}>Minhas Fotos</span>
       </div>
     </div>
   );
@@ -332,7 +332,7 @@ export default function App() {
     overflowY: "auto",
   };
 
-  const navItemColor = (s: Screen) => (currentScreen === s ? "#6d28d9" : "#9ca3af");
+  const navItemColor = (s: Screen) => (currentScreen === s ? "#1351B4" : "#9ca3af");
 
   return (
     <div
@@ -356,7 +356,7 @@ export default function App() {
         .scr-out-fwd { animation: scrOutFwd 280ms cubic-bezier(0.4, 0, 0.2, 1) both; }
         .scr-in-back { animation: scrInBack 280ms cubic-bezier(0.4, 0, 0.2, 1) both; }
         .scr-out-back { animation: scrOutBack 280ms cubic-bezier(0.4, 0, 0.2, 1) both; }
-        .app-input:focus { outline: none; border-color: #6d28d9; }
+        .app-input:focus { outline: none; border-color: #1351B4; }
       `}</style>
 
       <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
@@ -398,7 +398,7 @@ export default function App() {
                   background: "transparent",
                   border: "none",
                   padding: 16,
-                  color: "#6d28d9",
+                  color: "#1351B4",
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
@@ -413,7 +413,7 @@ export default function App() {
                   border: "none",
                   borderTop: "1px solid #eee",
                   padding: 16,
-                  color: "#6d28d9",
+                  color: "#1351B4",
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
@@ -474,7 +474,7 @@ export default function App() {
                   margin: "0 auto 16px",
                 }}
               >
-                <Wallet size={24} color="#6d28d9" />
+                <Wallet size={24} color="#1351B4" />
               </div>
               <p
                 style={{
@@ -494,7 +494,7 @@ export default function App() {
                 onClick={() => setShowAddDoc(false)}
                 style={{
                   width: "100%",
-                  background: "#6d28d9",
+                  background: "#1351B4",
                   color: "white",
                   fontWeight: 700,
                   padding: 12,
@@ -543,7 +543,7 @@ export default function App() {
               style={{
                 width: 48,
                 height: 48,
-                background: "#10b981",
+                background: "#168821",
                 borderRadius: "50%",
                 display: "flex",
                 alignItems: "center",
@@ -660,7 +660,7 @@ function NavItem({
       <span style={{ fontSize: 10, fontWeight: 700, color }}>{label}</span>
       {active && (
         <span
-          style={{ width: 4, height: 4, borderRadius: "50%", background: "#6d28d9" }}
+          style={{ width: 4, height: 4, borderRadius: "50%", background: "#1351B4" }}
         />
       )}
     </button>
@@ -1013,7 +1013,7 @@ function GerarCodigoScreen({ onBack }: { onBack: () => void }) {
         />
         <button
           style={{
-            background: "#6d28d9",
+            background: "#1351B4",
             color: "white",
             fontWeight: 700,
             padding: 12,
@@ -1051,7 +1051,7 @@ function AgendaScreen({ onBack }: { onBack: () => void }) {
     <div>
       <InnerHeader onBack={onBack} />
       <div style={{ padding: 16 }}>
-        <h1 style={{ color: "#6d28d9", fontSize: 20, fontWeight: 700, marginBottom: 24 }}>
+        <h1 style={{ color: "#1351B4", fontSize: 20, fontWeight: 700, marginBottom: 24 }}>
           Agenda
         </h1>
         {itens.map((i) => (
@@ -1066,8 +1066,8 @@ function AgendaScreen({ onBack }: { onBack: () => void }) {
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <Calendar size={18} color="#6d28d9" />
-              <span style={{ fontWeight: 700, color: "#6d28d9" }}>{i.titulo}</span>
+              <Calendar size={18} color="#1351B4" />
+              <span style={{ fontWeight: 700, color: "#1351B4" }}>{i.titulo}</span>
             </div>
             <p style={{ fontSize: 13, color: "#6b7280" }}>{i.data}</p>
             <p style={{ fontSize: 12, color: "#9ca3af", marginTop: 4 }}>{i.local}</p>
@@ -1088,13 +1088,13 @@ function CaixaPostalScreen({ onBack }: { onBack: () => void }) {
     <div>
       <InnerHeader onBack={onBack} />
       <div style={{ padding: 16 }}>
-        <h1 style={{ color: "#6d28d9", fontSize: 20, fontWeight: 700, marginBottom: 24 }}>
+        <h1 style={{ color: "#1351B4", fontSize: 20, fontWeight: 700, marginBottom: 24 }}>
           Mensagens
         </h1>
         {itens.map((i) => (
           <div key={i.de} style={{ borderBottom: "1px solid #f3f4f6", padding: "16px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ fontWeight: 700, color: "#6d28d9" }}>{i.de}</span>
+              <span style={{ fontWeight: 700, color: "#1351B4" }}>{i.de}</span>
               <span style={{ fontSize: 12, color: "#9ca3af" }}>{i.data}</span>
             </div>
             <p style={{ fontSize: 13, color: "#6b7280" }}>{i.assunto}</p>
@@ -1110,7 +1110,7 @@ function EmBreveScreen({ title, onBack }: { title: string; onBack: () => void })
     <div>
       <InnerHeader onBack={onBack} />
       <div style={{ paddingTop: 80, textAlign: "center" }}>
-        <h1 style={{ color: "#6d28d9", fontSize: 20, fontWeight: 700 }}>{title}</h1>
+        <h1 style={{ color: "#1351B4", fontSize: 20, fontWeight: 700 }}>{title}</h1>
         <p style={{ color: "#9ca3af" }}>Em breve disponível.</p>
       </div>
     </div>
