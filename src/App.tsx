@@ -521,11 +521,11 @@ export default function App() {
             onClick={() => navigate("home", true)}
           />
           <NavItem
-            label="Perfil"
+            label="dados"
             color="#9ca3af"
             active={false}
             icon={<Tag size={22} color="#9ca3af" />}
-            onClick={() => goEmBreve("Perfil")}
+            onClick={() => goEmBreve("dados")}
           />
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
             <div
@@ -541,10 +541,10 @@ export default function App() {
             >
               <LayoutGrid size={24} color="white" />
             </div>
-            <span style={{ fontSize: 10, fontWeight: 700, color: "#9ca3af" }}>Novo</span>
+            <span style={{ fontSize: 10, fontWeight: 700, color: "#9ca3af" }}>QrCode</span>
           </div>
           <NavItem
-            label="Fotos"
+            label="carteira"
             color={navItemColor("carteira")}
             active={currentScreen === "carteira"}
             icon={<Wallet size={22} color={navItemColor("carteira")} />}
