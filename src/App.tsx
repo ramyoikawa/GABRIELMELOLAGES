@@ -15,8 +15,6 @@ import {
 
 type Screen =
   | "splash"
-  | "login"
-  | "login2"
   | "home"
   | "carteira"
   | "viewer"
@@ -25,11 +23,6 @@ type Screen =
   | "agenda"
   | "caixa-postal"
   | "em-breve";
-
-// Cole aqui o link direto (i.imgur.com/....png) da imagem da tela nova
-const LOGIN_IMG = "";
-// Cole aqui o link direto da imagem da segunda tela nova
-const LOGIN2_IMG = "";
 
 const SLIDES = [
   "https://i.imgur.com/cRcXYkm.png",
@@ -288,11 +281,7 @@ export default function App() {
   const renderScreen = (screen: Screen) => {
     switch (screen) {
       case "splash":
-        return <SplashScreen onEnter={() => navigate("login")} />;
-      case "login":
-        return <LoginScreen img={LOGIN_IMG} onEnter={() => navigate("login2")} />;
-      case "login2":
-        return <LoginScreen img={LOGIN2_IMG} onEnter={() => navigate("home")} />;
+        return <SplashScreen onEnter={() => navigate("home")} />;
       case "home":
         return <HomeScreen navigate={navigate} goEmBreve={goEmBreve} />;
       case "carteira":
@@ -510,7 +499,7 @@ export default function App() {
         )}
       </div>
 
-      {currentScreen !== "splash" && currentScreen !== "login" && currentScreen !== "login2" && !zoomOpen && (
+      {currentScreen !== "splash" && !zoomOpen && (
         <div
           style={{
             height: 72,
@@ -724,43 +713,6 @@ function SplashScreen({ onEnter }: { onEnter: () => void }) {
   );
 }
 
-function LoginScreen({ img, onEnter }: { img: string; onEnter: () => void }) {
-  return (
-    <div style={{ position: "relative", width: "100%", height: "100%", background: "white" }}>
-      {img ? (
-        <img
-          src={img}
-          alt="Nova tela"
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-          }}
-        />
-      ) : (
-        <p style={{ padding: 24, textAlign: "center", color: "#6b7280" }}>
-          Tela nova: coloque o link da imagem em LOGIN_IMG / LOGIN2_IMG
-        </p>
-      )}
-      <button
-        aria-label="Continuar"
-        onClick={onEnter}
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: "transparent",
-          border: "none",
-          padding: 0,
-          cursor: "pointer",
-          zIndex: 20,
-        }}
-      />
-    </div>
-  );
-}
-
 function HomeScreen({
   navigate,
   goEmBreve,
@@ -808,7 +760,7 @@ function CarteiraScreen({
   return (
     <div style={{ height: "calc(100vh - 72px)", position: "relative", overflow: "hidden" }}>
       <img
-        src="https://i.imgur.com/OMXtyJk.jpeg"
+        src="https://i.imgur.com/dSnbwPY.jpeg"
         alt="Fotos"
         style={{
           width: "100%",
