@@ -769,7 +769,7 @@ function CarteiraScreen({
   return (
     <div style={{ height: "calc(100vh - 72px)", position: "relative", overflow: "hidden" }}>
       <img
-        src="https://i.imgur.com/0PBTmuK.jpeg"
+        src="https://i.imgur.com/OMXtyJk.jpeg"
         alt="Carteira de documentos"
         style={{
           width: "100%",
